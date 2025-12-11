@@ -1,0 +1,72 @@
+<div class="checkout-container">
+
+  <h2 class="titulo">Finalizar Compra</h2>
+
+  <div *ngIf="mensaje" class="mensaje-info">
+    {{ mensaje }}
+  </div>
+
+  <!-- CARD PRODUCTOS -->
+  <div class="card-productos" *ngIf="productos.length > 0">
+
+    <h3 class="card-titulo">Productos en tu carrito</h3>
+
+    <div class="producto" *ngFor="let p of productos">
+      <img *ngIf="p.imagen"
+        [src]="'http://localhost/api_proyecto/public/uploads/' + p.imagen"
+        class="producto-img">
+
+      <div class="producto-info">
+        <strong class="producto-nombre">{{ p.nombre }}</strong>
+        <p class="producto-desc">{{ p.descripcion }}</p>
+
+        <div class="producto-detalles">
+          <span>Cantidad: {{ p.cantidad }}</span>
+          <span>Precio: ${{ p.precio_unitario }}</span>
+          <span class="subtotal">Subtotal: ${{ p.subtotal }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD RESUMEN -->
+  <div class="card-resumen" *ngIf="productos.length > 0">
+    <h3 class="card-titulo">Resumen de compra</h3>
+
+    <div class="resumen-item">
+      <span>Subtotal</span>
+      <span>${{ subtotal }}</span>
+    </div>
+
+    <div class="resumen-item">
+      <span>Envío</span>
+      <span>${{ envio }}</span>
+    </div>
+
+    <hr>
+
+    <div class="resumen-total">
+      <span>Total</span>
+      <strong>${{ total }}</strong>
+    </div>
+  </div>
+
+  <!-- CARD ENVÍO -->
+  <div class="card-envio" *ngIf="productos.length > 0">
+    <h3 class="card-titulo">Datos de envío</h3>
+
+    <input class="input" placeholder="Dirección" [(ngModel)]="datos.direccion">
+    <input class="input" placeholder="Teléfono" [(ngModel)]="datos.telefono">
+
+    <button class="btn-confirmar"
+      (click)="finalizarCompra()"
+      [disabled]="cargando">
+      {{ cargando ? 'Procesando...' : 'Confirmar compra' }}
+    </button>
+  </div>
+
+  <div *ngIf="productos.length === 0" class="mensaje-warning">
+    Tu carrito está vacío.
+  </div>
+
+</div>

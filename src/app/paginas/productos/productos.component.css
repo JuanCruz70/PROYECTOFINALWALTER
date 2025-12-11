@@ -1,0 +1,163 @@
+/* CONTENEDOR GENERAL */
+.productos-container-general {
+  background: linear-gradient(180deg, #f10000, #8d0000);
+  padding: 40px;
+  text-align: center;
+  color: white;
+}
+
+/* TITULOS */
+.titulos {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.titulo-izquierda,
+.titulo-derecha {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.animado {
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* GRID DE PRODUCTOS */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* TARJETA ESTILO FOTO */
+.producto-card {
+  background-color: #ffffff;
+  border: 3px solid black;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease-in-out;
+  color: black;
+}
+
+.producto-card:hover {
+  transform: scale(1.02);
+}
+
+/* IMAGEN COMO EN LA FOTO */
+.img-wrapper {
+  border: 2px solid black;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.producto-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* INFO */
+.producto-info {
+  margin-top: 12px;
+  text-align: left;
+  padding-left: 5px;
+}
+
+.titulo-prod {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.precio-prod {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 6px 0 12px;
+}
+
+/* BOTONES COMO LA IMAGEN */
+.botones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BOTÓN COMPRAR ESTILO GRIS CAPSULA */
+.btn-comprar {
+  background-color: #d9d9d9;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: black;
+}
+
+/* ICONOS */
+.btn-icono {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: black;
+}
+
+.btn-icono i {
+  pointer-events: none;
+}
+
+/* SPINNER */
+.spinner-container {
+  text-align: center;
+  padding: 50px 0;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #777;
+  border-top-color: #ffcc00;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ERROR */
+.error-box {
+  background-color: #ff4d4d;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* Botón de favoritos alineado al lado del comprar */
+.btn-favorito {
+  width: 42px;
+  height: 38px;
+  background-color: #d9d9d9;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: black;
+}
+
+.btn-favorito:hover {
+  opacity: 0.85;
+}

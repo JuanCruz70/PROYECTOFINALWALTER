@@ -1,0 +1,81 @@
+/* ======= ESTILOS GENERALES ======= */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+/* ======= SECCIÓN INICIO ======= */
+.inicio {
+  background: linear-gradient(to bottom, #f10000, #8d0000);
+  color: white;
+  padding: 100px 20px;
+}
+
+.inicio-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 120px;
+  min-height: 85vh;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+.inicio-texto {
+  max-width: 500px;
+}
+
+.inicio-texto h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  line-height: 1;
+}
+
+.inicio-texto p {
+  font-size: 18px;
+  color: #ddd;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.inicio-imagen {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.inicio-imagen img {
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  display: block;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  .inicio-contenido {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .inicio-texto h1 {
+    font-size: 36px;
+  }
+
+  .inicio-texto p {
+    font-size: 16px;
+  }
+
+  .inicio-imagen {
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .inicio-imagen img {
+    max-width: 90%;
+  }
+}

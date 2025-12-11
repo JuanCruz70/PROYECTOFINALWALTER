@@ -1,0 +1,86 @@
+.nosotros-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #f10000, #8d0000);
+  color: #fff;
+  padding: 80px 120px;
+  min-height: 85vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Texto */
+.contenido {
+  max-width: 50%;
+  animation: fadeInLeft 1s ease-in-out;
+}
+
+.contenido h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.contenido h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.contenido p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #f8f8f8;
+}
+
+/* Imagen */
+.persona img {
+  width: 600px;
+  border-radius: 8px;
+  animation: fadeInRight 1s ease-in-out;
+}
+
+/* Animaciones */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nosotros-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 30px;
+  }
+
+  .contenido {
+    max-width: 100%;
+  }
+
+  .imagen {
+    margin-top: 40px;
+  }
+
+  .imagen img {
+    width: 260px;
+  }
+}

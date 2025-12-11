@@ -1,0 +1,59 @@
+<div class="productos-container-general">
+
+  <!-- Títulos -->
+  <div class="titulos">
+    <h2 class="titulo-izquierda animado">LAS MEJORES OFERTAS<br>EN UN SOLO LUGAR</h2>
+    <h2 class="titulo-derecha animado">NO TE QUEDES<br>SIN TU COMBO</h2>
+  </div>
+
+  <!-- SPINNER -->
+  <div *ngIf="cargando" class="spinner-container">
+    <div class="spinner"></div>
+    <p>Cargando ofertas...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="error-box">
+    {{ error }}
+  </div>
+
+  <!-- GRID DE OFERTAS -->
+  <div class="productos-grid" *ngIf="!cargando && !error">
+    <div class="producto-card" *ngFor="let oferta of ofertas">
+
+      <div class="img-wrapper">
+        <img
+          [src]="'http://localhost/api_proyecto/public/uploads/' + oferta.imagen"
+          [alt]="oferta.nombre"
+          class="producto-img"
+        />
+      </div>
+
+      <div class="producto-info">
+        <h3 class="titulo-prod">{{ oferta.nombre }}</h3>
+
+        <p class="precio">
+          <span class="precio-desc">${{ oferta.precio_descuento }}</span>
+          <span class="precio-original">${{ oferta.precio }}</span>
+        </p>
+
+        <div class="botones">
+          <button class="btn-comprar" (click)="agregarAlCarrito(oferta)">
+            Comprar
+          </button>
+
+          <!-- FAVORITOS -->
+          <button class="btn-favorito" (click)="agregarAFavoritos(oferta)">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+
+          <button class="btn-icono" (click)="agregarAlCarrito(oferta)">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

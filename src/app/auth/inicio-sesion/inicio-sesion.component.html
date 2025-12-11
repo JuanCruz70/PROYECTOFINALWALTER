@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-left">
+    <h1 class="brand">Tragón <br> Express</h1>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="login-right">
+    <h2 class="title">Inicio de Sesión</h2>
+
+    <form (ngSubmit)="iniciarSesion()" class="login-form">
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="usuario.email"
+          placeholder="Ingrese su Email"
+          required
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="usuario.password"
+          placeholder="Ingrese su contraseña"
+          required
+        />
+      </div>
+
+      <!-- BOTÓN -->
+      <button type="submit">Iniciar Sesión</button>
+
+      <!-- ERROR -->
+      <div *ngIf="error" class="error-msg">
+        {{ error }}
+      </div>
+
+      <!-- OPCIONES -->
+      <div class="extra-options">
+        <a href="#">¿Olvidaste la contraseña?</a>
+        <span> | </span>
+        <a routerLink="/register">Crear cuenta</a>
+      </div>
+
+    </form>
+  </div>
+</div>

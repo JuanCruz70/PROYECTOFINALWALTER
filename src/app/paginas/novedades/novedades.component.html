@@ -1,0 +1,39 @@
+<section class="novedades">
+  <div class="novedades-contenido">
+    <h1 class="titulo">Nueva Pachata<br>SanJuanina</h1>
+
+    <p class="descripcion">
+      Prueba nuestra nueva Pachata elaborada<br>
+      con ingredientes frescos y de alta calidad.
+    </p>
+
+    <button class="btn-info" (click)="abrirModal()">
+      Más información <span class="flecha">▼</span>
+    </button>
+  </div>
+
+  <div class="novedades-imagen">
+    <img src="/PACHATASJ.png" alt="Pachata">
+  </div>
+
+  <p class="novedades-etiqueta">NOVEDADES<br>QUE TE PUEDEN INTERESAR</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal" [class.show]="modalAbierto" (click)="cerrarModal($event)">
+  <div class="modal-contenido animate-modal">
+    <h2>Ingredientes de la Pachata</h2>
+
+    <ul>
+      <li>✔ Pan chato</li>
+      <li>✔ Bifes de gran tamaño</li>
+      <li>✔ Jamón</li>
+      <li>✔ Queso</li>
+      <li>✔ Lechuga fresca</li>
+      <li>✔ Tomate</li>
+      <li>✔ Huevo</li>
+    </ul>
+
+    <button class="btn-cerrar" (click)="cerrarModal()">Cerrar</button>
+  </div>
+</div>

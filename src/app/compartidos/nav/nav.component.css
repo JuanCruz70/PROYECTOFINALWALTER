@@ -1,0 +1,128 @@
+/* Reset */
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Icono animado */
+.swallow__icon {
+  width: 2rem;
+  height: 2rem;
+  padding: .25rem;
+  backdrop-filter: saturate(180%) blur(20px);
+  border: solid 1px rgba(66,66,69,0.7);
+  position: relative;
+  margin-left: 6px;
+  border-radius: 8px;
+}
+
+.swallow__icon span {
+  width: 1.5rem;
+  height: .563rem;
+  position: absolute;
+  top: calc(.25rem + .563rem - 1px);
+  left: calc(.25rem - 1px);
+  transition: 1s cubic-bezier(.86, 0, .07, 1);
+}
+
+.swallow__icon span:before,
+.swallow__icon span:after {
+  content: "";
+  width: .75rem;
+  height: .125rem;
+  background-color: rgb(245, 245, 247);
+  position: absolute;
+  bottom: 0;
+  transition: 1s cubic-bezier(.86, 0, .07, 1);
+}
+
+.swallow__icon span:before {
+  right: 50%;
+  border-radius: 2px 0 0 2px;
+  transform-origin: 100% 100%;
+  transform: rotate(40deg);
+}
+
+.swallow__icon span:after {
+  left: 50%;
+  border-radius: 0 2px 2px 0;
+  transform-origin: 0 100%;
+  transform: rotate(-40deg);
+}
+
+.swallow__icon:hover span {
+  transform: translateY(-8px);
+}
+
+.swallow__icon:hover span:before {
+  transform-origin: 100% 0;
+  transform: rotate(-40deg);
+}
+
+.swallow__icon:hover span:after {
+  transform-origin: 0 0;
+  transform: rotate(40deg);
+}
+
+/* Menú desplegable */
+.menu-desplegable {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 210px;
+  background: linear-gradient(180deg, #e3b5b5, #edd2d2);
+  border-radius: 15px;
+  padding: 10px 0;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  animation: fadeIn 0.25s ease-out;
+  z-index: 999;
+}
+
+.item-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 16px;
+  color: #000;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.item-menu:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.item-menu:last-child {
+  border-bottom: none;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Usuario y botón logout */
+.btn-logout {
+  border: 1px solid #ff5d5d;
+  color: #ff5d5d;
+  margin-left: 10px;
+}
+
+.btn-logout:hover {
+  background: #ff5d5d;
+  color: #fff;
+}
+.search-box input {
+  width: 160px;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+}

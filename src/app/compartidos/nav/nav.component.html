@@ -1,0 +1,160 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #ff0000;">
+  <div class="container-fluid">
+
+    <!-- Botón responsive -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- MENÚ CENTRAL -->
+      <ul class="navbar-nav mx-auto fw-bold">
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/inicio">INICIO</a>
+        </li>
+
+        <!-- PRODUCTOS con menú desplegable -->
+        <li class="nav-item d-flex align-items-center position-relative">
+
+          <!-- Navegación normal -->
+          <a class="nav-link text-white" routerLink="/productos">PRODUCTOS</a>
+
+          <!-- Ícono animado -->
+          <button class="swallow__icon icono-menu" (click)="toggleMenu()">
+            <span></span>
+          </button>
+
+          <!-- MENÚ DESPLEGABLE -->
+          <div class="menu-desplegable" *ngIf="menuAbierto">
+
+            <div class="item-menu" (click)="irA('/productos')">
+              <span>Opciones</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/hamburguesas')">
+              <span>Hamburguesas</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/milanesas')">
+              <span>Milanesas</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/lomos')">
+              <span>Lomos</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/panchos')">
+              <span>Panchos</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/pizzas')">
+              <span>Pizzas</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/postres')">
+              <span>Postres</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+            <div class="item-menu" (click)="irA('/productos/desayunos')">
+              <span>Desayunos/Meriendas</span>
+              <i class="bi bi-app"></i>
+            </div>
+
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/ofertas">OFERTAS</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/novedades">NOVEDADES</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/contacto">CONTACTO</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/nosotros">NOSOTROS</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/compras">COMPRAS</a>
+        </li>
+
+        <!-- SOLO ADMIN -->
+        <li class="nav-item" *ngIf="usuario?.rol === 'admin'">
+          <a class="nav-link text-warning fw-bold" routerLink="/admin">
+            ADMIN
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- 🔎 BARRA DE BÚSQUEDA AGREGADA -->
+      <form class="d-flex mx-3 search-box">
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          placeholder="Buscar..."
+          [(ngModel)]="textoBuscar"
+          name="search"
+        />
+        <button class="btn btn-light btn-sm ms-2" (click)="buscar()">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+
+      <!-- LOGIN – CARRITO – USUARIO -->
+      <ul class="navbar-nav d-flex align-items-center">
+
+        <!-- SI ESTÁ LOGUEADO -->
+        <ng-container *ngIf="authService.isLoggedIn(); else sinSesion">
+          
+          <span class="user-label me-3 text-white">
+            {{ usuario?.nombre }} ({{ usuario?.rol }})
+          </span>
+
+          <button class="btn btn-sm btn-logout" (click)="logout()">
+            Cerrar sesión
+          </button>
+        </ng-container>
+
+        <!-- SI NO ESTÁ LOGUEADO -->
+        <ng-template #sinSesion>
+          <a routerLink="/login" class="nav-link text-white">Iniciar sesión</a>
+          <a routerLink="/register" class="nav-link text-warning ms-2">Registrarse</a>
+        </ng-template>
+
+        <!-- CARRITO -->
+        <li class="nav-item position-relative ms-3">
+          <a class="nav-link text-white" routerLink="/carrito">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span
+              class="badge bg-dark position-absolute top-0 start-100 translate-middle"
+              *ngIf="cantidadProductos > 0">
+              {{ cantidadProductos }}
+            </span>
+          </a>
+        </li>
+
+      </ul>
+      <li class="nav-item ms-3">
+          <a class="nav-link text-white" routerLink="/favorito">
+            <i class="bi bi-heart-fill fs-5"></i>
+          </a>
+        </li>
+    </div>
+  </div>
+</nav>

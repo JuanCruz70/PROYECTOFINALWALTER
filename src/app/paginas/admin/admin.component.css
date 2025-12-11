@@ -1,0 +1,173 @@
+/* CONTENEDOR PRINCIPAL */
+.admin-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #fcf8f8;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+/* TÍTULOS */
+.titulo, .subtitulo {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 25px;
+  color: #1a1a1a;
+}
+
+/* TARJETA DEL FORMULARIO */
+.form-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border: 1px solid #ececec;
+}
+
+/* FILAS */
+.fila {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* CAMPOS */
+.campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* INPUTS */
+.input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cfd3da;
+  font-size: 15px;
+  transition: 0.2s;
+  background: #f9fbff;
+}
+
+.input:focus {
+  border-color: #4c8bf5;
+  box-shadow: 0 0 0 3px rgba(76,139,245,0.25);
+  outline: none;
+}
+
+/* PREVIEW */
+.preview {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.preview img {
+  max-width: 160px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* BOTONES */
+.acciones {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* COLORES DE BOTONES */
+.guardar {
+  background: linear-gradient(135deg, #4c8bf5, #3575e2);
+  color: white;
+}
+
+.limpiar {
+  background: #6e7781;
+  color: white;
+}
+
+/* TABLA */
+.tabla-container {
+  margin-top: 35px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.tabla thead {
+  background: #f1f3f7;
+}
+
+.tabla th {
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+}
+
+.tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.tabla tbody tr:hover {
+  background: #f8fbff;
+}
+
+/* IMAGEN EN TABLA */
+.thumb {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* BOTONES DE ACCIONES EN TABLA */
+.acciones-tabla .btn {
+  margin: 0 4px;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+/* EDITAR */
+.editar {
+  background: #ffbb33;
+  color: white;
+}
+
+/* ELIMINAR */
+.eliminar {
+  background: #ff4444;
+  color: white;
+}

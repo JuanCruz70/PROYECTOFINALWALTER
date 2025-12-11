@@ -1,0 +1,71 @@
+<div class="carrito-container">
+
+  <h2 class="titulo">Carrito de Compras</h2>
+
+  <div *ngIf="carrito.length > 0; else vacio" class="tabla-wrapper">
+
+    <table class="carrito-tabla">
+      <thead>
+        <tr>
+          <th>Productos</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of carrito">
+
+          <!-- Producto -->
+          <td class="producto-cell">
+            <img *ngIf="item.imagen"
+                 [src]="'http://localhost/api_proyecto/public/uploads/' + item.imagen"
+                 class="producto-img" />
+            <span class="producto-nombre">{{ item.nombre }}</span>
+          </td>
+
+          <!-- Cantidad -->
+          <td class="cantidad-cell">
+            <div class="cantidad-box">
+              <button class="btn-cant" (click)="cambiarCantidad(item.id_detalle_carrito, { target: { value: item.cantidad - 1 } })">-</button>
+              <span class="cantidad">{{ item.cantidad }}</span>
+              <button class="btn-cant" (click)="cambiarCantidad(item.id_detalle_carrito, { target: { value: item.cantidad + 1 } })">+</button>
+            </div>
+          </td>
+
+          <!-- Subtotal -->
+          <td class="subtotal-cell">
+            $ {{ item.subtotal }}
+          </td>
+
+          <!-- Eliminar -->
+          <td class="delete-cell">
+            <button class="btn-delete" (click)="eliminar(item.id_detalle_carrito)">
+              🗑️
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="total-general">
+      <p><strong>Total: ${{ total + envio }}</strong></p>
+    </div>
+
+    <div class="btn-finalizar-wrapper">
+      <button class="btn-finalizar" (click)="irACompra()">Finalizar pedido</button>
+    </div>
+
+  </div>
+
+  <ng-template #vacio>
+    <div class="alerta-vacio">
+      Tu carrito está vacío.
+    </div>
+  </ng-template>
+
+</div>

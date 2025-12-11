@@ -1,0 +1,58 @@
+<div class="productos-container-general">
+
+  <!-- Títulos animados -->
+  <div class="titulos">
+    <h2 class="titulo-izquierda animado">PRODUCTOS ÚNICOS<br>SIN COMPARACIÓN</h2>
+    <h2 class="titulo-derecha animado">TODO LO MEJOR<br>EN TU MESA</h2>
+  </div>
+
+  <!-- SPINNER -->
+  <div *ngIf="cargando" class="spinner-container">
+    <div class="spinner"></div>
+    <p>Cargando productos...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="error-box">
+    {{ error }}
+  </div>
+
+  <!-- GRID DE PRODUCTOS -->
+  <div class="productos-grid" *ngIf="!cargando && !error">
+    <div class="producto-card" *ngFor="let producto of productos">
+
+      <div class="img-wrapper">
+        <img
+          [src]="'http://localhost/api_proyecto/public/uploads/' + producto.imagen"
+          [alt]="producto.nombre"
+          class="producto-img"
+        />
+      </div>
+
+      <div class="producto-info">
+        <h3 class="titulo-prod">{{ producto.nombre }}</h3>
+
+        <p class="precio-prod">
+          ${{ producto.precio | number:'1.0-0' }}
+        </p>
+
+        <div class="botones">
+  <button class="btn-comprar" (click)="agregarAlCarrito(producto)">
+    Comprar
+  </button>
+
+  <!-- FAVORITO -->
+  <button class="btn-favorito" (click)="agregarAFavoritos(producto)">
+    <i class="fa-regular fa-heart"></i>
+  </button>
+
+  <button class="btn-icono" (click)="agregarAlCarrito(producto)">
+    <i class="fa-solid fa-cart-shopping"></i>
+  </button>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
